@@ -1,0 +1,13 @@
+{
+  "output_dir": "C:/video-downloader/downloads",
+  "max_concurrent": 2,
+  "proxy": null,
+  "cookies_file": null,
+  "default_format": "bestvideo+bestaudio/best",
+  "retries": 3,
+  "rate_limit": null,
+  "embed_thumbnail": true,
+  "write_metadata": true,
+  "write_subtitles": false,
+  "audio_only": false
+}

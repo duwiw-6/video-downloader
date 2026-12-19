@@ -1,0 +1,11 @@
+__pycache__/
+.pytest_cache/
+.venv/
+build/
+dist/
+*.spec
+downloads/
+config/settings.json
+config/history.json
+config/cookies.txt
+*.log

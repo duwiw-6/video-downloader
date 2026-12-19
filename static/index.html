@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>视频下载器</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">LOCAL MEDIA TOOL</p>
+        <h1>视频下载器</h1>
+        <p class="sub">解析链接、选择格式，排队下载到你自己的目录。</p>
+      </div>
+      <button class="icon-btn" id="settingsBtn" title="打开设置" aria-label="打开设置">⚙</button>
+    </header>
+
+    <section class="panel probe-panel">
+      <form id="probeForm" class="url-row">
+        <input id="urlInput" type="url" placeholder="粘贴视频链接，例如 https://..." required />
+        <button class="primary" type="submit">解析视频</button>
+      </form>
+      <div id="probeResult" class="probe-result" hidden></div>
+    </section>
+
+    <section class="panel">
+      <div class="section-head">
+        <div>
+          <h2>下载队列</h2>
+          <p id="queueHint" class="muted">还没有任务</p>
+        </div>
+        <button class="secondary" id="refreshBtn">刷新</button>
+      </div>
+      <div id="taskList" class="task-list"></div>
+    </section>
+  </main>
+
+  <dialog id="settingsDialog" class="dialog">
+    <form method="dialog" id="settingsForm" class="dialog-card">
+      <div class="section-head">
+        <div>
+          <h2>设置</h2>
+          <p class="muted">配置只保存在本机。</p>
+        </div>
+        <button class="icon-btn" value="cancel" aria-label="关闭">×</button>
+      </div>
+      <label>保存目录<input id="outputDir" name="output_dir" type="text" /></label>
+      <label>最大并发<input id="maxConcurrent" name="max_concurrent" type="number" min="1" max="8" /></label>
+      <label>代理地址（可选）<input id="proxy" name="proxy" type="text" placeholder="http://127.0.0.1:7890" /></label>
+      <label>Cookie 文件（可选）<input id="cookiesFile" name="cookies_file" type="text" placeholder="config/cookies.txt" /></label>
+      <label>默认格式<input id="defaultFormat" name="default_format" type="text" /></label>
+      <label>重试次数<input id="retries" name="retries" type="number" min="0" max="10" /></label>
+      <div class="dialog-actions">
+        <button class="secondary" value="cancel">取消</button>
+        <button class="primary" id="saveSettings" type="button">保存设置</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
