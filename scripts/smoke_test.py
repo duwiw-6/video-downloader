@@ -45,7 +45,9 @@ def smoke(executable: Path):
                 assert get('/static/style.css')
                 assert get('/static/app.js')
                 assert isinstance(json.loads(get('/api/tasks')), list)
-                assert 'output_dir' in json.loads(get('/api/settings'))
+                settings = json.loads(get('/api/settings'))
+                assert Path(settings['output_dir']).resolve() == executable.parent / 'downloads'
+                assert (executable.parent / 'config').is_dir()
                 print('Health, UI assets, tasks and settings: OK')
             finally:
                 if server.poll() is None:
