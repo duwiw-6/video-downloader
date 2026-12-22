@@ -76,7 +76,7 @@ def run_test(executable):
                     if last in ('failed', 'canceled', 'paused'):
                         diagnostic = subprocess.run(
                             [str(executable), '--_yt-dlp', '--verbose', '--newline', '--no-playlist',
-                             '--retries', '3', '--fragment-retries', '3', '-f', task['format_id'],
+                             '--retries', '3', '--fragment-retries', '3', '-f', f'all[format_id={json.dumps(task["format_id"])}]',
                              '-o', str(downloads / '%(title).180B [%(id)s].%(ext)s'), SAMPLE],
                             cwd=tmp, capture_output=True, text=True, encoding='utf-8',
                             errors='replace', timeout=90)

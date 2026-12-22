@@ -34,6 +34,17 @@ def _ytdlp_command(args: list[str]) -> list[str]:
     return [sys.executable, "-m", "yt_dlp", *args]
 
 
+def _format_selector(format_id: str | None, audio_only: bool, default: str) -> str:
+    if audio_only:
+        return "bestaudio/best"
+    if format_id:
+        # The UI sends a concrete ID, not a yt-dlp selector expression.
+        # A generic direct file may have an ID equal to its extension (e.g. webm).
+        # Selecting by exact ID avoids interpreting it as a video/audio extension.
+        return f"all[format_id={json.dumps(format_id, ensure_ascii=False)}]"
+    return default
+
+
 def _run_ytdlp(args: list[str], timeout: int = 120) -> subprocess.CompletedProcess[str]:
     return subprocess.run(
         _ytdlp_command(args),
@@ -238,7 +249,7 @@ class DownloadManager:
             task.updated_at = time.strftime("%Y-%m-%dT%H:%M:%S%z")
             self._persist()
             output_dir = resolve_output_dir(task.output_dir, settings.output_dir)
-            format_selector = "bestaudio/best" if task.audio_only else (task.format_id or settings.default_format)
+            format_selector = _format_selector(task.format_id, task.audio_only, settings.default_format)
             outtmpl = str(Path(output_dir) / "%(title).180B [%(id)s].%(ext)s")
             args = [
                 "--newline",
