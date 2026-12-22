@@ -12,7 +12,7 @@ from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
 
 # CC0: https://commons.wikimedia.org/wiki/File:Sample_Flash_Animation.webm
-SAMPLE = 'https://upload.wikimedia.org/wikipedia/commons/c/c9/Sample_Flash_Animation.webm'
+SAMPLE = 'https://raw.githubusercontent.com/duwiw-6/video-downloader/refs/heads/fix/windows-packaging/tests/fixtures/sample.webm'
 EXPECTED_SHA1 = 'c00cfa53c295531278af3465fe1b7f2843ad61d1'
 EXPECTED_BYTES = 14384
 
