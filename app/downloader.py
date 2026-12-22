@@ -27,9 +27,16 @@ class DownloadError(RuntimeError):
     pass
 
 
+def _ytdlp_command(args: list[str]) -> list[str]:
+    # In a frozen build sys.executable is VideoDownloader, not Python.
+    if getattr(sys, "frozen", False):
+        return [sys.executable, "--_yt-dlp", *args]
+    return [sys.executable, "-m", "yt_dlp", *args]
+
+
 def _run_ytdlp(args: list[str], timeout: int = 120) -> subprocess.CompletedProcess[str]:
     return subprocess.run(
-        [sys.executable, "-m", "yt_dlp", *args],
+        _ytdlp_command(args),
         capture_output=True,
         text=True,
         encoding="utf-8",
@@ -257,7 +264,7 @@ class DownloadManager:
                 args += ["--proxy", task.proxy]
             args.append(task.url)
             proc = subprocess.Popen(
-                [sys.executable, "-m", "yt_dlp", *args],
+                _ytdlp_command(args),
                 stdout=subprocess.PIPE,
                 stderr=subprocess.STDOUT,
                 text=True,

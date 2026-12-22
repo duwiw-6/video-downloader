@@ -81,7 +81,10 @@ pytest -q
 ## Windows 打包
 
 ```powershell
-pyinstaller --noconfirm --name VideoDownloader --add-data "static;static" run.py
+python -m pip install -r requirements.txt
+.\build_windows.ps1
 ```
 
 生成文件在 `dist\VideoDownloader\`。运行时需要可用的 `ffmpeg`；可以把它放在应用目录并通过配置指定，或确保系统 PATH 中可用。
+
+打包脚本会自动验证 EXE 的 yt-dlp 子进程、健康检查接口、网页静态资源和任务列表。程序由 `VideoDownloader.exe` 启动，默认地址仍是 <http://127.0.0.1:8765>。请保留整个 `dist\VideoDownloader\` 目录并存放在可写位置，配置与默认下载目录位于可执行文件旁边。
