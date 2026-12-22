@@ -74,6 +74,14 @@ def run_test(executable):
                         last = task['status']
                         print('TASK STATUS:', last, 'progress:', task['progress'], flush=True)
                     if last in ('failed', 'canceled', 'paused'):
+                        diagnostic = subprocess.run(
+                            [str(executable), '--_yt-dlp', '--verbose', '--newline', '--no-playlist',
+                             '--retries', '3', '--fragment-retries', '3', '-f', task['format_id'],
+                             '-o', str(downloads / '%(title).180B [%(id)s].%(ext)s'), SAMPLE],
+                            cwd=tmp, capture_output=True, text=True, encoding='utf-8',
+                            errors='replace', timeout=90)
+                        print('DIRECT CLI EXIT:', diagnostic.returncode, flush=True)
+                        print(diagnostic.stdout[-5000:], diagnostic.stderr[-5000:], flush=True)
                         raise RuntimeError(f'Download did not finish: {task}')
                     if last == 'completed':
                         break
